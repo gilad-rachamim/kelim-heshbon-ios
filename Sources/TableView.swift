@@ -37,7 +37,7 @@ struct TableView: View {
                     let angle = Double(i) / Double(count) * 2 * Double.pi + Double.pi / 2
                     Button { onSeat(person) } label: {
                         VStack(spacing: 1) {
-                            Text(verbatim: String(person.name.prefix(2)))
+                            Text(verbatim: person.seatMark)
                                 .font(.system(size: seat * 0.36, weight: .bold))
                                 .foregroundStyle(Theme.berry)
                                 .frame(width: seat, height: seat)

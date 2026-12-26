@@ -156,7 +156,12 @@ final class HeshbonTests: XCTestCase {
     func testShareText() {
         var b = bill(["דני", "נועה"])
         b.equalAgorot = 9000
-        XCTAssertTrue(b.shareText.contains("מנועה אל דני: 45 ₪"))
+        XCTAssertTrue(b.shareText.contains("נועה ← דני: 45 ₪"))
+    }
+
+    func testSeatMark() {
+        XCTAssertEqual(Person(name: "חבר 2").seatMark, "ח2")
+        XCTAssertEqual(Person(name: "דני").seatMark, "דנ")
     }
 
     func testSaveAndLoad() {

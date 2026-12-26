@@ -5,6 +5,15 @@ struct Person: Codable, Identifiable, Equatable {
     var name: String
 }
 
+extension Person {
+    /// מה כתוב על הכיסא: "חבר 2" -> "ח2", אחרת שתי האותיות הראשונות
+    var seatMark: String {
+        let words = name.split(separator: " ")
+        if words.count > 1, let number = Int(words[words.count - 1]) { return "\(name.prefix(1))\(number)" }
+        return String(name.prefix(2))
+    }
+}
+
 struct Dish: Codable, Identifiable, Equatable {
     var id = UUID()
     var title: String
@@ -137,7 +146,7 @@ struct Bill: Codable, Identifiable, Equatable {
             let list = transfers
             if list.isEmpty { lines.append("הכול מאוזן, אין מה להעביר") }
             for t in list {
-                lines.append("• מ\(people[t.from].name) אל \(people[t.to].name): \(Money.shekels(t.amount))")
+                lines.append("• \(people[t.from].name) ← \(people[t.to].name): \(Money.shekels(t.amount))")
             }
         }
         return lines.joined(separator: "\n")

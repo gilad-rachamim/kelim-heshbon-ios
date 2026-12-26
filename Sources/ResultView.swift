@@ -55,7 +55,7 @@ struct ReceiptPaper: View {
                     Text("הכול מאוזן, אין מה להעביר")
                 }
                 ForEach(Array(list.enumerated()), id: \.offset) { i, t in
-                    line("מ\(bill.people[t.from].name) אל \(bill.people[t.to].name)", Money.shekels(t.amount))
+                    line("\(bill.people[t.from].name) ← \(bill.people[t.to].name)", Money.shekels(t.amount))
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("transfer-\(i)")
                 }

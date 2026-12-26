@@ -30,7 +30,12 @@ final class HeshbonUITests: XCTestCase {
 
     private func type(_ e: XCUIElement, _ text: String) {
         reach(e)
-        e.tap()
+        // נגיעה בזמן שהגלילה עוד זזה לא ממקדת את השדה
+        for _ in 0..<4 {
+            e.tap()
+            if (e.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+            sleep(1)
+        }
         e.typeText(text)
     }
 
@@ -74,6 +79,44 @@ final class HeshbonUITests: XCTestCase {
         shot("2-receipt")
     }
 
+    /// צילומים לדף החנות: שמות אמיתיים, והמסך מגולל למקום הנכון
+    func testStoreShots() {
+        skipGuide()
+        for name in ["דני", "נועה", "יוסי"] {
+            type(app.textFields["newName"], name)
+            app.buttons["addPerson"].tap()
+        }
+        closeKeyboard()
+        type(app.textFields["amount"], "386")
+        closeKeyboard()
+        let tip = app.buttons["tip-12"]
+        reach(tip)
+        tip.tap()
+        for _ in 0..<5 { app.swipeDown() }
+        sleep(1)
+        shot("s1-table")
+        let send = app.buttons["whatsapp"]
+        reach(send)
+        sleep(1)
+        shot("s2-receipt")
+        for _ in 0..<5 { app.swipeDown() }
+        app.buttons["טיול"].tap()
+        let add = app.buttons["addExpense"]
+        reach(add)
+        for (title, amount) in [("דלק", "240"), ("כניסה לפארק", "156")] {
+            reach(add)
+            add.tap()
+            let field = app.textFields["expTitle"]
+            XCTAssertTrue(field.waitForExistence(timeout: 5))
+            type(field, title)
+            type(app.textFields["expAmount"], amount)
+            if title != "דלק" { app.buttons["דני"].firstMatch.tap() }
+            app.buttons["expSave"].tap()
+        }
+        sleep(1)
+        shot("s3-trip")
+    }
+
     func testDishes() {
         skipGuide()
         addPeople(1)
@@ -81,6 +124,7 @@ final class HeshbonUITests: XCTestCase {
         reach(byDishes)
         byDishes.tap()
         type(app.textFields["dishName"], "פיצה")
+        closeKeyboard()
         type(app.textFields["dishPrice"], "60")
         closeKeyboard()
         let add = app.buttons["addDish"]
@@ -107,7 +151,7 @@ final class HeshbonUITests: XCTestCase {
         app.textFields["expAmount"].typeText("300")
         app.buttons["expSave"].tap()
         reach(app.buttons["whatsapp"])
-        XCTAssertTrue(has("אל אני"))
+        XCTAssertTrue(has("← אני"))
         shot("4-trip")
         app.buttons["history"].tap()
         XCTAssertTrue(app.buttons["newBill"].waitForExistence(timeout: 5))
