@@ -28,7 +28,7 @@ struct TableView: View {
                         .lineLimit(1)
                 }
                 .foregroundStyle(.white)
-                .frame(width: max(60, (radius - seat) * 1.5))
+                .frame(width: max(60, (radius - seat / 2 - 8) * 1.7))
                 .position(center)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("tableTotal")

@@ -24,7 +24,16 @@ final class HeshbonUITests: XCTestCase {
     }
 
     private func reach(_ e: XCUIElement) {
-        for _ in 0..<8 where !(e.exists && e.isHittable) { app.swipeUp() }
+        for _ in 0..<10 {
+            if e.exists && e.isHittable {
+                // שדה שמציץ בתחתית המסך נחשב לחיץ, אבל הנגיעה בו לא ממקדת
+                if e.frame.maxY <= app.frame.maxY - 40 { break }
+                let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+                from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)))
+            } else {
+                app.swipeUp()
+            }
+        }
         XCTAssertTrue(e.exists && e.isHittable, e.description)
     }
 
